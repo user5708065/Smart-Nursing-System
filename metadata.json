@@ -1,0 +1,6 @@
+{
+  "name": "رعايتي",
+  "description": "نظام ذكي لإدارة خدمات التمريض المنزلية يربط الزبائن والممرضين المشتركين والمديرين عبر مطابقة فورية في الوقت الحقيقي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

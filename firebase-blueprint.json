@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Privileged system manager authorized to verify nurse subscriptions and manage platform access.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "email": { "type": "string", "description": "Verified Google email of the admin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when admin access was granted." }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Registered account for Client, Nurse, or Admin with role-specific registration and subscription metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "role": { "type": "string", "enum": ["CLIENT", "NURSE", "ADMIN"], "description": "Account role." },
+        "email": { "type": "string", "description": "Verified Google account email." },
+        "emailVerified": { "type": "boolean", "description": "Whether Google email is verified." },
+        "fullName": { "type": "string", "description": "User full name." },
+        "exactAddress": { "type": "string", "description": "Client exact residential address." },
+        "primaryPhone": { "type": "string", "description": "Client primary contact phone number." },
+        "whatsappNumber": { "type": "string", "description": "Client WhatsApp contact number." },
+        "qualifications": { "type": "string", "description": "Nurse academic degrees and certifications." },
+        "experienceYears": { "type": "integer", "description": "Nurse years of clinical experience." },
+        "experienceSummary": { "type": "string", "description": "Nurse clinical experience summary." },
+        "serviceArea": { "type": "string", "description": "Nurse covered geographic zone." },
+        "certificateNote": { "type": "string", "description": "Optional nurse license or certificate reference." },
+        "subscriptionStatus": { "type": "string", "enum": ["PENDING_PAYMENT", "ACTIVE", "EXPIRED", "SUSPENDED"], "description": "Admin-controlled nurse subscription state." },
+        "subscriptionPeriodDays": { "type": "integer", "description": "Granted subscription period in days." },
+        "subscriptionEndsAt": { "type": "string", "format": "date-time", "description": "Server timestamp when subscription expires." },
+        "lastPaymentNote": { "type": "string", "description": "Admin payment verification note." },
+        "activatedByAdminId": { "type": "string", "description": "UID of admin who last activated the subscription." },
+        "online": { "type": "boolean", "description": "Whether the nurse is currently online for dispatch." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update." }
+      },
+      "required": ["userId", "role", "email", "emailVerified", "fullName", "createdAt", "updatedAt"]
+    },
+    "NursePresence": {
+      "title": "NursePresence",
+      "description": "Non-PII real-time online status and geographic scope summary for nurse availability.",
+      "type": "object",
+      "properties": {
+        "nurseId": { "type": "string", "description": "Nurse UID." },
+        "displayName": { "type": "string", "description": "Nurse display name." },
+        "serviceArea": { "type": "string", "description": "Covered geographic zone." },
+        "experienceYears": { "type": "integer", "description": "Years of clinical experience." },
+        "online": { "type": "boolean", "description": "Currently online for dispatch." },
+        "subscriptionActive": { "type": "boolean", "description": "Whether subscription is active." },
+        "subscriptionEndsAt": { "type": "string", "format": "date-time", "description": "Subscription expiry timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["nurseId", "displayName", "serviceArea", "experienceYears", "online", "subscriptionActive", "updatedAt"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Real-time home nursing service request broadcast to online nurses with atomic first-come acceptance.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "description": "Requesting client UID." },
+        "clientFirstName": { "type": "string", "description": "Non-PII client display label before acceptance." },
+        "serviceType": { "type": "string", "description": "Requested nursing care category." },
+        "areaDistrict": { "type": "string", "description": "General neighborhood/district for geographic matching." },
+        "urgency": { "type": "string", "enum": ["NORMAL", "URGENT"], "description": "Request urgency." },
+        "notes": { "type": "string", "description": "Clinical care instructions." },
+        "status": { "type": "string", "enum": ["OPEN", "ACCEPTED", "IN_PROGRESS", "COMPLETED", "CANCELLED"], "description": "Dispatch lifecycle status." },
+        "assignedNurseId": { "type": "string", "description": "UID of first nurse who accepted." },
+        "assignedNurseName": { "type": "string", "description": "Name of assigned nurse." },
+        "assignedNurseArea": { "type": "string", "description": "Geographic zone of assigned nurse." },
+        "acceptedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when accepted." },
+        "completedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["clientId", "clientFirstName", "serviceType", "areaDistrict", "urgency", "notes", "status", "createdAt", "updatedAt"]
+    },
+    "RequestContactDetails": {
+      "title": "RequestContactDetails",
+      "description": "Protected client PII (exact residential address, primary phone, WhatsApp) unlocked exclusively for the assigned nurse after acceptance.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "description": "Client UID." },
+        "fullName": { "type": "string", "description": "Client full legal name." },
+        "exactAddress": { "type": "string", "description": "Exact residential address." },
+        "primaryPhone": { "type": "string", "description": "Primary phone number." },
+        "whatsappNumber": { "type": "string", "description": "WhatsApp phone number." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["clientId", "fullName", "exactAddress", "primaryPhone", "whatsappNumber", "createdAt", "updatedAt"]
+    },
+    "SubscriptionPayment": {
+      "title": "SubscriptionPayment",
+      "description": "Nurse subscription payment confirmation submitted for manual admin verification and account reactivation.",
+      "type": "object",
+      "properties": {
+        "nurseId": { "type": "string", "description": "Nurse UID." },
+        "nurseName": { "type": "string", "description": "Nurse full name." },
+        "nurseEmail": { "type": "string", "description": "Nurse verified email." },
+        "planLabel": { "type": "string", "description": "Subscription plan label." },
+        "requestedDays": { "type": "integer", "description": "Requested subscription duration in days." },
+        "amountLabel": { "type": "string", "description": "Payment amount label." },
+        "paymentMethod": { "type": "string", "description": "Payment method used." },
+        "referenceNumber": { "type": "string", "description": "Transfer receipt or reference code." },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "REJECTED"], "description": "Admin review status." },
+        "adminNote": { "type": "string", "description": "Admin review note." },
+        "reviewedByAdminId": { "type": "string", "description": "Admin UID who reviewed the payment." },
+        "reviewedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of admin review." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on submission." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["nurseId", "nurseName", "nurseEmail", "planLabel", "requestedDays", "amountLabel", "paymentMethod", "referenceNumber", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized platform manager accounts."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Role profiles, registration details, and admin-managed nurse subscriptions."
+    },
+    "/nurse_presence/{nurseId}": {
+      "schema": { "$ref": "#/entities/NursePresence" },
+      "description": "Publicly queryable non-PII online availability for active subscribed nurses."
+    },
+    "/service_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Real-time service request dispatch pool supporting first-come nurse race acceptance."
+    },
+    "/service_requests/{requestId}/contact_details/{detailId}": {
+      "schema": { "$ref": "#/entities/RequestContactDetails" },
+      "description": "Protected client PII document ('private') readable only by client, admin, or the assigned nurse after acceptance."
+    },
+    "/subscription_payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPayment" },
+      "description": "Nurse subscription payment claims pending manual verification by the admin."
+    }
+  }
+}
